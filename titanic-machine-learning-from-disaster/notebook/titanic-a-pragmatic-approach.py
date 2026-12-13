@@ -140,8 +140,9 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-# Silence noisy warnings from torch, pytabkit, and lightning
+# Silence noisy warnings from torch, tqdm, pytabkit, and lightning
 warnings.filterwarnings("ignore", message=r".*torch\.jit\.script.*")
+warnings.filterwarnings("ignore", message=r".*IProgress not found.*")
 warnings.filterwarnings("ignore", module=r"pytabkit.*")
 warnings.filterwarnings("ignore", module=r"pytorch_lightning.*")
 warnings.filterwarnings("ignore", module=r"lightning_fabric.*")
@@ -960,9 +961,6 @@ class TitanicPreprocessor(BaseEstimator, TransformerMixin):
         self.scaler_: StandardScaler | None = (
             StandardScaler().fit(num_df.to_numpy().astype(float)) if self.scale_numeric else None
         )
-        self.feature_names_out_ = np.array(
-            [*self.num_cols_, *self.bin_cols_, *self.cat_names_], dtype=object
-        )
         return self
 
     def transform(self, X: pl.DataFrame) -> np.ndarray:
@@ -977,9 +975,6 @@ class TitanicPreprocessor(BaseEstimator, TransformerMixin):
             num_arr = self.scaler_.transform(num_arr)
         cat_arr = np.asarray(self.cat_ohe_.transform(cat_df.to_numpy()))
         return np.hstack([num_arr, bin_df.to_numpy().astype(float), cat_arr])
-
-    def get_feature_names_out(self, input_features: Any = None) -> np.ndarray:
-        return self.feature_names_out_
 
 
 # %%

@@ -16,7 +16,6 @@ from kaggle_style._theme import (
 )
 from kaggle_style.plotting import (
     DASHED_RULE,
-    PLOT_RC,
     add_figure_header,
     apply_theme,
     callout_bbox,
@@ -29,12 +28,10 @@ from kaggle_style.plotting import (
     pill_bbox,
     plot_theme,
     resolve_mono_font,
-    sequential_cmap,
     style_ax,
     validate_figsize,
 )
 from kaggle_style.tables import (
-    FAMILY_BADGE_STYLES,
     HtmlTable,
     TableAlign,
     family_badge_styles,
@@ -45,8 +42,6 @@ __all__ = [
     "DARK_SERIES_PALETTE",
     "DARK_THEME_COLORS",
     "DASHED_RULE",
-    "FAMILY_BADGE_STYLES",
-    "PLOT_RC",
     "SERIES_PALETTE",
     "THEME_COLORS",
     "HtmlTable",
@@ -67,7 +62,6 @@ __all__ = [
     "plot_theme",
     "render_table",
     "resolve_mono_font",
-    "sequential_cmap",
     "set_active_theme",
     "style_ax",
     "theme_colors",
