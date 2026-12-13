@@ -126,9 +126,6 @@ def _build_plot_rc(theme: ThemeName = "light") -> dict[str, Any]:
     }
 
 
-PLOT_RC: Final[dict[str, Any]] = _build_plot_rc("light")
-
-
 def apply_theme(theme: ThemeName = "light") -> None:
     """Apply the light or dark Matplotlib style globally."""
     resolved = validate_theme(theme)
@@ -264,16 +261,6 @@ def diverging_cmap(theme: ThemeName | None = None) -> LinearSegmentedColormap:
     else:
         stops = ["#D63E23", "#F09B88", "#F8F7F4", "#84D3C3", "#0E8A72"]
     return LinearSegmentedColormap.from_list(f"kaggle_diverging_{resolved}", stops)
-
-
-def sequential_cmap(theme: ThemeName | None = None) -> LinearSegmentedColormap:
-    """Light-to-blue sequential colormap for light or dark mode."""
-    resolved = get_active_theme() if theme is None else validate_theme(theme)
-    if resolved == "dark":
-        stops = ["#151A22", "#1B2E4B", "#26539C", "#3B82F6", "#58A6FF"]
-    else:
-        stops = ["#F8F7F4", "#E4EEFD", "#8BB5F8", "#3B82F6", "#1D5FD6"]
-    return LinearSegmentedColormap.from_list(f"kaggle_sequential_{resolved}", stops)
 
 
 def contrast_text_color(

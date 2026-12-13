@@ -16,20 +16,16 @@ THEME_COLORS: Final[dict[str, str]] = {
     "slate": "#3D3A35",
     "ink": "#151513",
     "primary": "#1D5FD6",
-    "primary_mid": "#8BB5F8",
     "primary_soft": "#E4EEFD",
     "teal": "#0E8A72",
     "highlight": "#EBF8F4",
     "amber": "#E07A16",
     "amber_soft": "#FEF3C7",
     "danger": "#D63E23",
-    "danger_soft": "#FCE4DF",
-    "danger_tint": "#FEF5F3",
     "sky": "#38A3D9",
     "violet": "#7C3AED",
     "rose": "#B83280",
     "neutral": "#918C84",
-    "neutral_soft": "#D4CFC7",
 }
 
 DARK_THEME_COLORS: Final[dict[str, str]] = {
@@ -42,20 +38,16 @@ DARK_THEME_COLORS: Final[dict[str, str]] = {
     "slate": "#C8CFD8",
     "ink": "#F2F0EB",
     "primary": "#58A6FF",
-    "primary_mid": "#3B82F6",
     "primary_soft": "#1B2E4B",
     "teal": "#2DD4BF",
     "highlight": "#122B28",
     "amber": "#F59E0B",
     "amber_soft": "#3B280D",
     "danger": "#F06246",
-    "danger_soft": "#3D1D18",
-    "danger_tint": "#221414",
     "sky": "#38BDF8",
     "violet": "#A78BFA",
     "rose": "#F472B6",
     "neutral": "#76808D",
-    "neutral_soft": "#3A424E",
 }
 
 # Colorblind-friendly series palettes (red is reserved for errors and accents).

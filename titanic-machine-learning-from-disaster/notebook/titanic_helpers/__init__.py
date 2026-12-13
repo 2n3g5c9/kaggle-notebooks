@@ -2,12 +2,6 @@
 
 from __future__ import annotations
 
-from kaggle_style import (
-    apply_theme,
-    family_badge_styles,
-    plot_theme,
-    render_table,
-)
 from titanic_helpers.plotting import (
     plot_ablation_progression,
     plot_age_survival_distribution,
@@ -36,11 +30,9 @@ from titanic_helpers.stats import (
 
 __all__ = [
     "CorpDecomposition",
-    "apply_theme",
     "bayesian_correlated_ttest",
     "corp_brier_decomposition",
     "cramers_v",
-    "family_badge_styles",
     "greedy_ensemble_weights",
     "mondrian_conformal_oof",
     "omega_squared",
@@ -57,7 +49,5 @@ __all__ = [
     "plot_sex_pclass_age_interaction",
     "plot_subgroup_uncertainty_and_gains",
     "plot_survival_overview_grid",
-    "plot_theme",
-    "render_table",
     "summarize_dataset_schema",
 ]

@@ -40,7 +40,6 @@ from kaggle_style import (
     get_active_theme,
     plot_theme,
     render_table,
-    sequential_cmap,
     theme_colors,
     validate_figsize,
 )
@@ -159,7 +158,6 @@ def test_validate_figsize_and_colormaps() -> None:
     assert contrast_text_color("#151513") == "#FFFFFF"
     assert contrast_text_color("#0D1117", DARK_THEME_COLORS) == "#F2F0EB"
     assert diverging_cmap("light").name != diverging_cmap("dark").name
-    assert sequential_cmap("light").name != sequential_cmap("dark").name
 
 
 def test_render_table_light_dark_and_escaping() -> None:

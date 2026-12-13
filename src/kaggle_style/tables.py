@@ -27,7 +27,7 @@ _TABLE_FONT_STACK: Final[str] = (
     "'Segoe UI',Helvetica,Arial,sans-serif"
 )
 
-FAMILY_BADGE_STYLES: Final[dict[str, tuple[str, str]]] = {
+_LIGHT_FAMILY_BADGE_STYLES: Final[dict[str, tuple[str, str]]] = {
     "Foundation": (THEME_COLORS["highlight"], THEME_COLORS["teal"]),
     "Tree": (THEME_COLORS["primary_soft"], THEME_COLORS["primary"]),
     "Neural": (THEME_COLORS["amber_soft"], THEME_COLORS["amber"]),
@@ -47,7 +47,7 @@ _DARK_FAMILY_BADGE_STYLES: Final[dict[str, tuple[str, str]]] = {
 def family_badge_styles(theme: ThemeName | None = None) -> dict[str, tuple[str, str]]:
     """Return (background, foreground) badge colors for model family labels."""
     resolved = get_active_theme() if theme is None else validate_theme(theme)
-    return dict(_DARK_FAMILY_BADGE_STYLES if resolved == "dark" else FAMILY_BADGE_STYLES)
+    return dict(_DARK_FAMILY_BADGE_STYLES if resolved == "dark" else _LIGHT_FAMILY_BADGE_STYLES)
 
 
 def _format_cell_value(
@@ -183,7 +183,7 @@ class HtmlTable:
                     if (
                         badge_map is not None
                         and resolved_theme == "dark"
-                        and badge_map == FAMILY_BADGE_STYLES
+                        and badge_map == _LIGHT_FAMILY_BADGE_STYLES
                     ):
                         badge_map = _DARK_FAMILY_BADGE_STYLES
                     if badge_map is not None and raw_key in badge_map:

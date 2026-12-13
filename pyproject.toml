@@ -86,7 +86,6 @@ select = [
     "E402", # Notebooks intentionally introduce imports in later sections
 ]
 "titanic-machine-learning-from-disaster/notebook/titanic-a-pragmatic-approach.py" = [
-    "B018", # Cell-final display expressions in Jupytext percent scripts
     "E402", # Notebooks intentionally introduce imports in later sections
     "E501", # Markdown prose comments in # %% [markdown] cells
 ]

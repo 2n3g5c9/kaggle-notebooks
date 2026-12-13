@@ -23,7 +23,6 @@ class CorpDecomposition:
     unc: float
     dsc: float
     mcb: float
-    spiegelhalter_z: float
     spiegelhalter_p: float
     p_sorted: np.ndarray
     p_iso: np.ndarray
@@ -161,7 +160,6 @@ def corp_brier_decomposition(y_true: np.ndarray, y_prob: np.ndarray) -> CorpDeco
         unc=unc,
         dsc=dsc,
         mcb=mcb,
-        spiegelhalter_z=float(z_stat),
         spiegelhalter_p=p_val,
         p_sorted=p_sorted,
         p_iso=p_iso_sorted,
